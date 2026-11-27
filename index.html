@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>rizkyridho90</title>
+  <meta name="description" content="Halaman resmi rizkyridho90. Hubungi langsung melalui WhatsApp Business atau email dev@kydh.my.id." />
+
+  <!-- Thumbnail / Open Graph Preview -->
+  <meta property="og:title" content="rizkyridho90" />
+  <meta property="og:description" content="Profil resmi rizkyridho90. Terpercaya, jelas, dan mudah dihubungi." />
+  <meta property="og:image" content="assets/thumbnail.jpg" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="assets/thumbnail.jpg" />
+
+  <!-- Font Dokdo-Reguler -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dokdo&display=swap" rel="stylesheet" />
+
+  <style>
+    @font-face {
+      font-family: 'Dokdo-Reguler';
+      src: local('Dokdo Regular'), local('Dokdo-Regular'), local('Dokdo-Reguler'),
+           url('fonts/Dokdo-Regular.ttf') format('truetype'),
+           url('fonts/Dokdo-Reguler.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --bg-white: #ffffff;
+      --grid-line: rgba(24, 24, 27, 0.06);
+      --card-bg: rgba(255, 255, 255, 0.92);
+      --border-soft: #e4e4e7;
+      --text-main: #18181b;
+      --text-muted: #52525b;
+      --wa-green: #16a34a;
+      --wa-green-hover: #15803d;
+      --shadow-card: 0 18px 45px rgba(0, 0, 0, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-white);
+      color: var(--text-main);
+      font-family: 'Dokdo-Reguler', 'Dokdo', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 16px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Latar belakang putih kotak-kotak bergerak smooth */
+    .grid-background {
+      position: fixed;
+      inset: -64px;
+      z-index: 0;
+      pointer-events: none;
+      background-color: #ffffff;
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 40px 40px;
+      animation: moveGrid 16s linear infinite;
+      will-change: transform;
+    }
+
+    .grid-fade {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at center, transparent 45%, rgba(255, 255, 255, 0.85) 100%);
+    }
+
+    @keyframes moveGrid {
+      0% {
+        transform: translate3d(0, 0, 0);
+      }
+      100% {
+        transform: translate3d(40px, 40px, 0);
+      }
+    }
+
+    .store-wrapper {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 780px;
+    }
+
+    .store-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid var(--border-soft);
+      border-radius: 24px;
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    /* Thumbnail dev@kydh.my.id */
+    .thumbnail-banner {
+      width: 100%;
+      background-color: #262626;
+      border-bottom: 1px solid var(--border-soft);
+      overflow: hidden;
+    }
+
+    .thumbnail-banner img {
+      width: 100%;
+      height: auto;
+      max-height: 220px;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .profile-section {
+      padding: 0 28px 32px;
+      position: relative;
+    }
+
+    .profile-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: -54px;
+      margin-bottom: 22px;
+    }
+
+    /* Foto Profil (orang berambut orange) */
+    .avatar-box {
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      border: 4px solid #ffffff;
+      background-color: #f4f4f5;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .avatar-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .verified-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background-color: #f4f4f5;
+      border: 1px solid #e4e4e7;
+      color: #27272a;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 1.1rem;
+    }
+
+    .verified-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #16a34a;
+      display: inline-block;
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .store-username {
+      font-size: 2.7rem;
+      line-height: 1.05;
+      font-weight: 400;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .store-tagline {
+      font-size: 1.35rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      line-height: 1.35;
+    }
+
+    .trust-box {
+      background-color: #fafafa;
+      border: 1px solid #ededf0;
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 20px;
+    }
+
+    .trust-box p {
+      font-size: 1.25rem;
+      line-height: 1.45;
+      color: #27272a;
+      margin-bottom: 10px;
+    }
+
+    .trust-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .trust-points {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed #e4e4e7;
+    }
+
+    .trust-points li {
+      font-size: 1.2rem;
+      color: #3f3f46;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-contact {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-size: 1.35rem;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+    }
+
+    .btn-wa {
+      background-color: var(--wa-green);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(22, 163, 74, 0.22);
+    }
+
+    .btn-wa:hover {
+      background-color: var(--wa-green-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-email {
+      background-color: #ffffff;
+      color: var(--text-main);
+      border: 1.5px solid #d4d4d8;
+    }
+
+    .btn-email:hover {
+      background-color: #f4f4f5;
+      transform: translateY(-2px);
+    }
+
+    .email-note {
+      text-align: center;
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Orang memegang buku: latar belakang transparan, mengambang & gerak kiri-kanan smooth */
+    .character-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      background: transparent;
+    }
+
+    .floating-book-character {
+      width: 100%;
+      max-width: 250px;
+      background: transparent;
+      animation: floatLeftRightSmooth 5.5s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    .floating-book-character img {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: transparent;
+      filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.12));
+    }
+
+    @keyframes floatLeftRightSmooth {
+      0% {
+        transform: translate3d(-9px, 0px, 0);
+      }
+      25% {
+        transform: translate3d(0px, -7px, 0);
+      }
+      50% {
+        transform: translate3d(9px, 0px, 0);
+      }
+      75% {
+        transform: translate3d(0px, -7px, 0);
+      }
+      100% {
+        transform: translate3d(-9px, 0px, 0);
+      }
+    }
+
+    .store-footer {
+      border-top: 1px solid var(--border-soft);
+      padding: 14px 28px;
+      background-color: #fafafa;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 1.1rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 680px) {
+      .profile-section {
+        padding: 0 20px 26px;
+      }
+
+      .content-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .character-stage {
+        order: -1;
+        margin-bottom: 4px;
+      }
+
+      .floating-book-character {
+        max-width: 205px;
+      }
+
+      .store-username {
+        font-size: 2.35rem;
+      }
+
+      .store-footer {
+        padding: 14px 20px;
+        justify-content: center;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="grid-background" aria-hidden="true"></div>
+  <div class="grid-fade" aria-hidden="true"></div>
+
+  <main class="store-wrapper">
+    <section class="store-card" aria-label="rizkyridho90">
+
+      <!-- Thumbnail dev@kydh.my.id -->
+      <div class="thumbnail-banner">
+        <img src="assets/thumbnail.jpg" alt="dev@kydh.my.id" />
+      </div>
+
+      <div class="profile-section">
+        <!-- Foto Profil (orang berambut orange) -->
+        <div class="profile-header">
+          <div class="avatar-box">
+            <img src="assets/profil.gif" alt="rizkyridho90" />
+          </div>
+          <div class="verified-pill">
+            <span class="verified-dot"></span>
+            <span>Halaman Resmi &amp; Terpercaya</span>
+          </div>
+        </div>
+
+        <div class="content-grid">
+          <div>
+            <h1 class="store-username">rizkyridho90</h1>
+            <p class="store-tagline">Selamat datang di halaman resmi rizkyridho90. Silakan hubungi langsung jika ada keperluan.</p>
+
+            <div class="trust-box">
+              <p>
+                Halaman ini hadir sebagai identitas resmi dan jalur komunikasi langsung agar kamu merasa aman dan jelas saat menghubungi kami.
+              </p>
+              <p>
+                Kami mengutamakan pelayanan yang jujur, ramah, dan mudah dijangkau tanpa proses yang rumit.
+              </p>
+              <ul class="trust-points">
+                <li>&#10003; Kontak resmi rizkyridho90</li>
+                <li>&#10003; Komunikasi langsung &amp; transparan</li>
+                <li>&#10003; Mudah dihubungi kapan saja</li>
+              </ul>
+            </div>
+
+            <div class="contact-actions">
+              <a
+                href="https://wa.me/6283150282642"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-contact btn-wa"
+              >
+                <span>WhatsApp Business</span>
+              </a>
+
+              <a
+                href="mailto:dev@kydh.my.id"
+                class="btn-contact btn-email"
+              >
+                <span>Email: dev@kydh.my.id</span>
+              </a>
+              <div class="email-note">Klik tombol di atas untuk menghubungi langsung</div>
+            </div>
+          </div>
+
+          <!-- Orang memegang buku: transparan, mengambang & gerak kiri-kanan smooth -->
+          <div class="character-stage">
+            <div class="floating-book-character">
+              <img src="assets/karakter-buku.png" alt="Karakter memegang buku" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="store-footer">
+        <span>&copy; rizkyridho90</span>
+        <span>dev@kydh.my.id</span>
+      </footer>
+
+    </section>
+  </main>
+
+</body>
+</html>
