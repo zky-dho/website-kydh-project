@@ -126,65 +126,21 @@
       overflow: hidden;
     }
 
-    /* Thumbnail Banner dengan Animasi Gerak Loop Smooth & Partikel */
+    /* Thumbnail dev@kydh.my.id */
     .thumbnail-banner {
-      position: relative;
       width: 100%;
-      height: 220px;
-      background-color: #1a1a1a;
+      background-color: #262626;
       border-bottom: 1px solid var(--border-soft);
       overflow: hidden;
     }
 
     .thumbnail-banner img {
       width: 100%;
-      height: 100%;
+      height: auto;
+      max-height: 220px;
       object-fit: cover;
       object-position: center;
       display: block;
-      animation: bannerSubtleWave 8s ease-in-out infinite alternate;
-      will-change: transform, filter;
-    }
-
-    /* Efek pendaran energi pada thumbnail */
-    .thumbnail-banner::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at 88% 45%, rgba(255, 255, 255, 0.12) 0%, transparent 40%),
-                  linear-gradient(to right, rgba(0,0,0,0.2), transparent 40%);
-      pointer-events: none;
-      mix-blend-mode: screen;
-      animation: eyePulse 4s ease-in-out infinite alternate;
-    }
-
-    /* Lapisan partikel mengalir mulus di atas banner */
-    .particle-overlay {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      z-index: 2;
-    }
-
-    @keyframes bannerSubtleWave {
-      0% {
-        transform: scale(1.01) translate3d(0px, 0px, 0);
-        filter: brightness(1) contrast(1);
-      }
-      50% {
-        transform: scale(1.03) translate3d(-3px, -1px, 0);
-        filter: brightness(1.08) contrast(1.03);
-      }
-      100% {
-        transform: scale(1.01) translate3d(2px, 1px, 0);
-        filter: brightness(0.98) contrast(0.99);
-      }
-    }
-
-    @keyframes eyePulse {
-      0% { opacity: 0.4; }
-      50% { opacity: 0.9; }
-      100% { opacity: 0.4; }
     }
 
     .profile-section {
@@ -445,10 +401,9 @@
   <main class="store-wrapper">
     <section class="store-card" aria-label="rizkyridho90">
 
-      <!-- Thumbnail dev@kydh.my.id with Smooth Loop Particles -->
+      <!-- Thumbnail dev@kydh.my.id -->
       <div class="thumbnail-banner">
-        <canvas class="particle-overlay" id="bannerParticles"></canvas>
-        <img src="assets/thumbnail.jpg" alt="dev@kydh.my.id" id="bannerImg" />
+        <img src="assets/thumbnail.jpg" alt="dev@kydh.my.id" />
       </div>
 
       <div class="profile-section">
@@ -518,85 +473,6 @@
 
     </section>
   </main>
-
-  <!-- Script Animasi Partikel Smooth Loop -->
-  <script>
-    const canvas = document.getElementById('bannerParticles');
-    const ctx = canvas.getContext('2d');
-    const banner = document.querySelector('.thumbnail-banner');
-
-    function resizeCanvas() {
-      canvas.width = banner.offsetWidth;
-      canvas.height = banner.offsetHeight;
-    }
-    resizeCanvas();
-    window.addEventListener('resize', resizeCanvas);
-
-    const particles = [];
-    const particleCount = 45;
-
-    class Particle {
-      constructor() {
-        this.reset();
-        // pre-distribute initial particles across canvas
-        this.x = Math.random() * canvas.width;
-      }
-
-      reset() {
-        // Sebagian besar muncul dari arah mata menyala (kanan) dan bergerak ke kiri
-        const fromEye = Math.random() > 0.35;
-        if (fromEye) {
-          this.x = canvas.width * 0.82 + (Math.random() * 40 - 20);
-          this.y = canvas.height * 0.42 + (Math.random() * 50 - 25);
-          this.vx = -(0.6 + Math.random() * 1.4);
-          this.vy = (Math.random() - 0.5) * 0.7;
-        } else {
-          this.x = Math.random() * canvas.width;
-          this.y = Math.random() * canvas.height;
-          this.vx = -(0.3 + Math.random() * 0.9);
-          this.vy = (Math.random() - 0.5) * 0.4;
-        }
-        this.size = 0.8 + Math.random() * 2.2;
-        this.alpha = 0.1 + Math.random() * 0.75;
-        this.fadeSpeed = 0.003 + Math.random() * 0.008;
-        this.color = Math.random() > 0.4 ? 'rgba(215, 235, 255, ' : 'rgba(160, 200, 255, ';
-      }
-
-      update() {
-        this.x += this.vx;
-        this.y += this.vy;
-        this.alpha -= this.fadeSpeed;
-
-        if (this.alpha <= 0 || this.x < 0 || this.y < 0 || this.y > canvas.height) {
-          this.reset();
-        }
-      }
-
-      draw() {
-        ctx.beginPath();
-        const grad = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, this.size * 2);
-        grad.addColorStop(0, this.color + this.alpha + ')');
-        grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
-        ctx.fillStyle = grad;
-        ctx.arc(this.x, this.y, this.size * 2, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-
-    for (let i = 0; i < particleCount; i++) {
-      particles.push(new Particle());
-    }
-
-    function animate() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      particles.forEach(p => {
-        p.update();
-        p.draw();
-      });
-      requestAnimationFrame(animate);
-    }
-    animate();
-  </script>
 
 </body>
 </html>
