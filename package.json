@@ -1,0 +1,23 @@
+{
+  "name": "primary",
+  "version": "1.0.0",
+  "description": "Website profil/store sederhana untuk **rizkyridho90** dengan latar belakang putih kotak-kotak bergerak smooth, font **Dokdo-Reguler**, serta gambar karakter memegang buku berlatar belakang transparan yang mengambang dan bergerak kiri-kanan secara halus.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zky-dho/website-kydh-project.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/zky-dho/website-kydh-project/issues"
+  },
+  "homepage": "https://github.com/zky-dho/website-kydh-project#readme",
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1"
+  }
+}
