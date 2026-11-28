@@ -126,12 +126,13 @@
       overflow: hidden;
     }
 
-    /* Thumbnail dev@kydh.my.id */
+    /* Thumbnail dev@kydh.my.id dengan efek animasi loop terus berulang */
     .thumbnail-banner {
       width: 100%;
       background-color: #262626;
       border-bottom: 1px solid var(--border-soft);
       overflow: hidden;
+      position: relative;
     }
 
     .thumbnail-banner img {
@@ -141,6 +142,32 @@
       object-fit: cover;
       object-position: center;
       display: block;
+      transform-origin: center center;
+      animation: bannerLoopEffect 6s ease-in-out infinite;
+      will-change: transform, filter;
+    }
+
+    @keyframes bannerLoopEffect {
+      0% {
+        transform: scale(1) translate3d(0px, 0px, 0);
+        filter: brightness(0.96) contrast(1);
+      }
+      25% {
+        transform: scale(1.03) translate3d(-4px, -2px, 0);
+        filter: brightness(1.08) contrast(1.06);
+      }
+      50% {
+        transform: scale(1.04) translate3d(0px, 2px, 0);
+        filter: brightness(1.14) contrast(1.1) drop-shadow(0 0 8px rgba(255, 255, 255, 0.15));
+      }
+      75% {
+        transform: scale(1.03) translate3d(4px, -2px, 0);
+        filter: brightness(1.06) contrast(1.05);
+      }
+      100% {
+        transform: scale(1) translate3d(0px, 0px, 0);
+        filter: brightness(0.96) contrast(1);
+      }
     }
 
     .profile-section {
