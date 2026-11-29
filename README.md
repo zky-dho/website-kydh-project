@@ -1,6 +1,6 @@
 <div align="center">
 
-  <!-- Banner / Logo Kolaborasi (Pastikan file PNG transparan berada di folder assets/) -->
+  <!-- Collaboration Banner / Logo (Make sure transparent PNG files are in the assets/ folder) -->
   <p>
     <img src="./assets/karakter-kydh.png" alt="KyDh Project Character" width="140" />
     &nbsp;&nbsp;&nbsp;<strong>×</strong>&nbsp;&nbsp;&nbsp;
@@ -10,7 +10,7 @@
   <h1>KyDh Project × Vercel</h1>
 
   <p>
-    Website minimalis yang dibangun dan di-deploy secara cepat, ringan, dan andal menggunakan <strong>Vercel</strong>.
+    A minimalist website built and deployed quickly, lightly, and reliably using <strong>Vercel</strong>.
   </p>
 
   <p>
@@ -25,17 +25,17 @@
 
 ---
 
-## Tentang Kolaborasi
+## About the Collaboration
 
-**KyDh Project** berkolaborasi dengan **Vercel** sebagai infrastruktur utama untuk mempublikasikan website secara modern. Fokus utama dari kolaborasi teknis ini adalah menghadirkan pengalaman akses halaman web yang cepat, responsif, serta bebas hambatan bagi setiap pengunjung.
+**KyDh Project** collaborates with **Vercel** as the primary infrastructure for publishing websites in a modern way. The main focus of this technical collaboration is to deliver a fast, responsive, and seamless web page access experience for every visitor.
 
-Dengan menghubungkan repositori secara langsung ke ekosistem **Vercel**, setiap pembaruan tampilan maupun konten dapat langsung tayang secara otomatis tanpa konfigurasi server yang rumit.
+By connecting the repository directly to the **Vercel** ecosystem, every UI or content update can go live automatically without complex server configuration.
 
 ---
 
-## Poin Utama Proyek
+## Key Project Highlights
 
-- **Deployment Otomatis:** Terintegrasi langsung dengan GitHub ke Vercel untuk proses *build* dan *deploy* instan setiap kali ada pembaruan kode.
-- **Performa Global (Edge Network):** Memastikan halaman website dimuat dengan cepat dari berbagai lokasi.
-- **Identitas Visual Khas:** Menggunakan karakter orisinal *KyDh Project* serta tipografi kustom **`Dokdo-Regular.ttf`** untuk memperkuat karakter desain yang santai namun tetap rapi.
-- **Struktur Ringan:** Dibangun dengan pendekatan minimalis agar mudah dikelola dan dikembangkan ke depannya.
+- **Automatic Deployment:** Directly integrated with GitHub to Vercel for instant builds and deployments whenever code is updated.
+- **Global Performance (Edge Network):** Ensures web pages load quickly across different locations.
+- **Distinct Visual Identity:** Uses an original *KyDh Project* character along with custom **`Dokdo-Regular.ttf`** typography to reinforce a relaxed yet neat design character.
+- **Lightweight Structure:** Built with a minimalist approach so it is easy to maintain and scale in the future.
